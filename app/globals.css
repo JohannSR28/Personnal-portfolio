@@ -1,174 +1,110 @@
 @import "tailwindcss";
 
+/*
+  Direction visuelle : un en-tête « affiche » bordeaux, puis une suite éditoriale aérée.
+  Palette reprise du premier portfolio : vin profond rgb(35, 13, 17) et argile #eecbcb.
+  Espacements et neutres guidés par references/DESIGN.md.
+*/
 @theme {
-  --color-deep-wine: rgb(35, 13, 17);
-  --color-soft-clay: #eecbcb;
-  --font-display: var(--font-fraunces), serif;
-  --font-body: var(--font-outfit), sans-serif;
+  /* Surfaces claires */
+  --color-canvas: #fcfaf9;
+  --color-surface-soft: #f6f1ef;
+  --color-surface-card: #f1e9e6;
 
-  --animate-reveal: reveal 1.2s cubic-bezier(0.77, 0, 0.175, 1) forwards;
-  --animate-float: float 6s ease-in-out infinite;
+  /* Vin / bordeaux */
+  --color-wine-950: #150608;
+  --color-wine-900: #230d11;
+  --color-wine-800: #3a0f18;
+  --color-wine-600: #6d1528;
+  --color-accent: #8c1c33;
+  --color-accent-dark: #6d1528;
+  --color-accent-bright: #c01e45;
+  --color-clay: #eecbcb;
+  --color-clay-soft: #f7e6e4;
 
-  --animate-wave-slow: wave 20s cubic-bezier(0.55, 0.5, 0.45, 0.5) infinite;
-  --animate-wave-medium: wave 13s cubic-bezier(0.55, 0.5, 0.45, 0.5) infinite;
+  /* Lignes */
+  --color-line: #e8dedb;
+  --color-line-soft: #f1e9e6;
 
-  @keyframes reveal {
-    0% {
-      transform: translateY(100%);
-      opacity: 0;
-    }
-    100% {
-      transform: translateY(0);
-      opacity: 1;
-    }
-  }
-  @keyframes float {
+  /* Texte */
+  --color-ink: #1a1012;
+  --color-body: #43373a;
+  --color-muted: #7a6b6e;
+  --color-on-dark-soft: #c9aeb1;
+
+  /* États */
+  --color-success: #047857;
+  --color-error: #b91c1c;
+
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-inter), sans-serif;
+
+  --animate-drift: drift 18s ease-in-out infinite;
+  --animate-drift-slow: drift 26s ease-in-out infinite reverse;
+
+  @keyframes drift {
     0%,
     100% {
-      transform: translateY(0);
+      transform: translate3d(0, 0, 0) rotate(0deg);
     }
     50% {
-      transform: translateY(-20px);
-    }
-  }
-  @keyframes wave {
-    0% {
-      transform: translateX(-100px);
-    }
-    50% {
-      transform: translateX(100px);
-    }
-    100% {
-      transform: translateX(-100px);
+      transform: translate3d(3%, -4%, 0) rotate(6deg);
     }
   }
 }
 
-/* --- SUPPRESSION TOTALE DE LA SCROLLBAR --- */
-html::-webkit-scrollbar,
-body::-webkit-scrollbar {
-  display: none !important;
-}
-
-html,
-body {
-  scrollbar-width: none !important; /* Firefox */
-  -ms-overflow-style: none !important; /* IE/Edge */
-  overflow-x: hidden; /* Empêche le scroll horizontal */
-}
-
-/* --- CONFIG DE BASE --- */
 html {
-  font-size: 16px;
   scroll-behavior: smooth;
-  font-family: var(--font-body);
-}
-
-@media (min-width: 1024px) {
-  html {
-    font-size: 12.5px;
-  }
+  scroll-padding-top: 6rem;
 }
 
 body {
-  background-color: var(--color-deep-wine);
-  color: var(--color-soft-clay);
+  background: var(--color-canvas);
+  color: var(--color-body);
+  -webkit-font-smoothing: antialiased;
 }
 
-/* ... Le reste de tes classes utilitaires (glass-card, etc.) ... */
-.hero-word-mask {
-  overflow: hidden;
-  display: inline-block;
-  vertical-align: bottom;
+@layer base {
+  h1,
+  h2,
+  h3 {
+    color: var(--color-ink);
+    font-family: var(--font-display);
+  }
 }
 
-.glass-card-premium {
-  background: rgba(45, 15, 20, 0.4);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-radius: 2rem;
-  position: relative;
-  z-index: 10;
-  overflow: hidden;
-}
-.glass-card-premium::before {
+/* Grain photographique sur les surfaces bordeaux. */
+.grain::after {
   content: "";
   position: absolute;
   inset: 0;
-  border-radius: 2rem;
-  padding: 1px;
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.3),
-    rgba(255, 255, 255, 0.05) 50%,
-    transparent
-  );
-  -webkit-mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
   pointer-events: none;
+  opacity: 0.22;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-.contact-input {
-  background: transparent;
-  border-bottom: 1px solid rgba(238, 203, 203, 0.2);
-  padding: 1rem 0;
-  width: 100%;
-  color: #eecbcb;
-  font-family: var(--font-body);
-  font-size: 1.2rem;
-  outline: none;
-  transition: 0.3s;
-  border-radius: 0;
+:focus-visible {
+  outline: 2px solid var(--color-accent-bright);
+  outline-offset: 3px;
+  border-radius: 6px;
 }
-.contact-input:focus {
-  border-bottom-color: #eecbcb;
+
+details > summary {
+  list-style: none;
 }
-.anim-element {
-  opacity: 0;
-  transform: translateY(20px);
+details > summary::-webkit-details-marker {
+  display: none;
 }
-.link-about-style {
-  font-family: var(--font-display);
-  font-weight: 300;
-  font-size: 1.3rem;
-  color: #eecbcb;
-  text-decoration: none;
-  transition: all 0.3s ease;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  letter-spacing: -0.01em;
-}
-.link-about-style:hover {
-  opacity: 0.8;
-  transform: translateX(5px);
-}
-.tech-card {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  border-radius: 12px;
-  padding: 1.5rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  transition: 0.3s;
-}
-.tech-card:hover {
-  background: rgba(255, 255, 255, 0.06);
-  transform: translateY(-5px);
-  border-color: rgba(238, 203, 203, 0.2);
-}
-.tech-icon-img {
-  width: 40px;
-  height: 40px;
-  filter: sepia(1) hue-rotate(300deg) saturate(0.5);
-  transition: 0.3s;
-}
-.tech-card:hover .tech-icon-img {
-  filter: none;
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

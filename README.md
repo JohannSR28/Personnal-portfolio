@@ -1,28 +1,28 @@
-# Johann Sourou | Portfolio 🚀
+# Johann Sourou | Développeur web freelance
 
-Bienvenue sur le code source de mon portfolio personnel. Je suis un Développeur Web Full Stack basé à Montréal, diplômé en mathématiques et informatique de l'Université de Montréal. Je fusionne rigueur logique et créativité pour bâtir des expériences digitales robustes, avec une forte appétence pour l'écosystème React.
+Site de mon activité de développeur freelance à Montréal : applications web sur mesure pour les PME et développement Next.js/Supabase en sous-traitance pour les agences.
 
-*Actuellement à la recherche d'une opportunité en tant que Développeur Logiciel à Montréal.*
+Next.js (App Router) + Tailwind, en français (`/`) et en anglais (`/en`), exporté en site statique pour Cloudflare Pages.
 
-🔗 **[Voir le portfolio en ligne](https://johannsourou.vercel.app/)**
+## Modifier le contenu
 
----
+| Quoi | Où |
+| --- | --- |
+| URL du site, courriel, lien Cal.com, liens, CV, photo | `lib/site.ts` |
+| Textes de la page d'accueil (FR et EN) | `lib/dictionaries.ts` |
+| Projets et études de cas | `lib/projects.ts` |
+| Photo « À propos » | `public/images/johann.jpg` (affichée automatiquement au prochain build) |
 
-## 🛠️ Ma Stack Technique
+## Développement
 
-Mon arsenal technique récent pour bâtir des applications performantes :
+```bash
+npm install
+cp .env.example .env.local   # puis renseigner NEXT_PUBLIC_WEB3FORMS_KEY
+npm run dev
+```
 
-* **Frontend :** React, Next.js, Tailwind CSS
-* **Backend :** Node.js
-* **Langages :** TypeScript, JavaScript, Python, Java, C++
-* **Bases de données :** SQL (PostgreSQL), MongoDB
+## Déploiement (Cloudflare Pages)
 
----
-
-## 💻 Projets Phares
-
-Ce portfolio met en lumière plusieurs de mes réalisations, notamment :
-
-* **[JobTrack AI](https://github.com/JohannSR28/jobtrackai) :** Une solution SaaS intelligente. L'IA analyse les candidatures et les range efficacement pour garder une mise à jour constante des opportunités.
-* **Tactorelia :** Une plateforme de mentorat propulsée par l'IA fusionnant pédagogie et technologie avec des parcours personnalisés.
-* **Café Sans Fil :** Une application de gestion complète (Flutter/Node.js) pour un café étudiant.
+- Commande de build : `npm run build`
+- Dossier de sortie : `out`
+- Variable d'environnement : `NEXT_PUBLIC_WEB3FORMS_KEY` (clé Web3Forms du formulaire de contact)
