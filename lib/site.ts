@@ -10,8 +10,7 @@ export const site = {
   email: "souroujohann82@gmail.com",
 
   // Lien Cal.com pour l'appel gratuit de 20 minutes.
-  // PROVISOIRE : remplacez-le par votre vrai lien Cal.com.
-  bookingUrl: "https://cal.com/johannsourou/appel-20-min",
+  bookingUrl: "https://cal.com/johannsourou/appel-decouverte",
 
   // Clé Web3Forms : définie dans la variable d'environnement NEXT_PUBLIC_WEB3FORMS_KEY
   // (fichier .env.local en local, réglages du projet sur Cloudflare Pages).
